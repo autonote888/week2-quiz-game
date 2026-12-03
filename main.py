@@ -1,4 +1,5 @@
 from default_quizzes import get_default_quizzes
+from quiz import Quiz
 
 
 def show_menu():
@@ -34,6 +35,17 @@ def get_number(prompt, min_value, max_value):
         return number
 
 
+def get_text(prompt):
+    while True:
+        text = input(prompt).strip()
+
+        if text == "":
+            print("Input tidak boleh kosong. Silakan isi lagi.")
+            continue
+
+        return text
+
+
 def play_quiz(quizzes):
     if len(quizzes) == 0:
         print("Belum ada kuis. Tambahkan kuis terlebih dahulu.")
@@ -63,6 +75,23 @@ def play_quiz(quizzes):
     return score
 
 
+def add_quiz(quizzes):
+    print("\n=== Tambah Kuis Baru ===")
+    question = get_text("Pertanyaan: ")
+
+    choices = []
+    for i in range(1, 5):
+        choice = get_text(f"Pilihan {i}: ")
+        choices.append(choice)
+
+    answer = get_number("Nomor jawaban yang benar (1-4): ", 1, 4)
+
+    new_quiz = Quiz(question, choices, answer)
+    quizzes.append(new_quiz)
+
+    print(f"✅ Kuis berhasil ditambahkan! Total kuis sekarang: {len(quizzes)}")
+
+
 def main():
     quizzes = get_default_quizzes()
 
@@ -74,7 +103,7 @@ def main():
             if choice == 1:
                 play_quiz(quizzes)
             elif choice == 2:
-                print("Fitur Add Quiz belum tersedia.")
+                add_quiz(quizzes)
             elif choice == 3:
                 print("Fitur Quiz List belum tersedia.")
             elif choice == 4:
