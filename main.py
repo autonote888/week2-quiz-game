@@ -1,6 +1,9 @@
+from default_quizzes import get_default_quizzes
+
+
 def show_menu():
     print("=" * 40)
-    print(" Quiz Liburan Alternatif Indonesia")
+    print(" Quiz Wisata Bondowoso")
     print("=" * 40)
     print("1. Play Quiz")
     print("2. Add Quiz")
@@ -31,14 +34,45 @@ def get_number(prompt, min_value, max_value):
         return number
 
 
+def play_quiz(quizzes):
+    if len(quizzes) == 0:
+        print("Belum ada kuis. Tambahkan kuis terlebih dahulu.")
+        return None
+
+    correct_count = 0
+    total = len(quizzes)
+
+    for number, quiz in enumerate(quizzes, start=1):
+        quiz.display(number)
+        user_answer = get_number("Jawaban (1-4): ", 1, 4)
+
+        if quiz.is_correct(user_answer):
+            print("✅ Benar!")
+            correct_count += 1
+        else:
+            correct_choice = quiz.choices[quiz.answer - 1]
+            print(f"❌ Salah. Jawaban yang benar: {quiz.answer}. {correct_choice}")
+
+    score = round(correct_count / total * 100)
+
+    print("\n" + "=" * 40)
+    print(f" Hasil: {correct_count} dari {total} benar")
+    print(f" Skor : {score}")
+    print("=" * 40)
+
+    return score
+
+
 def main():
+    quizzes = get_default_quizzes()
+
     try:
         while True:
             show_menu()
             choice = get_number("Pilih: ", 1, 5)
 
             if choice == 1:
-                print("Fitur Play Quiz belum tersedia.")
+                play_quiz(quizzes)
             elif choice == 2:
                 print("Fitur Add Quiz belum tersedia.")
             elif choice == 3:
