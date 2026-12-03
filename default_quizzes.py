@@ -4,43 +4,50 @@ from quiz import Quiz
 def get_default_quizzes():
     return [
         Quiz(
-            "Danau tiga warna Kelimutu terletak di provinsi mana?",
-            ["NTB", "NTT", "Maluku", "Papua"],
+            "Bondowoso terkenal dengan makanan khas dari singkong yang difermentasi. "
+            "Karena itu Bondowoso dijuluki kota apa?",
+            ["Kota Apel", "Kota Tape", "Kota Reog", "Kota Batik"],
             2,
         ),
         Quiz(
-            "Nama 'Wakatobi' berasal dari singkatan empat pulau. "
-            "Wakatobi berada di provinsi mana?",
-            ["Sulawesi Tenggara", "Sulawesi Utara", "Maluku Utara", "Bali"],
-            1,
-        ),
-        Quiz(
-            "Titik Kilometer Nol Indonesia berada di pulau mana?",
-            ["Pulau Rote", "Pulau Miangas", "Pulau Weh", "Pulau Bintan"],
+            "Fenomena api biru (blue fire) bisa dilihat di kawah yang wilayahnya "
+            "berbatasan antara Bondowoso dan Banyuwangi. Kawah apakah itu?",
+            ["Kawah Putih", "Kawah Sikidang", "Kawah Ijen", "Kawah Bromo"],
             3,
         ),
         Quiz(
-            "Danau Kakaban yang berisi ubur-ubur tidak menyengat "
-            "berada di kawasan wisata mana?",
-            ["Karimunjawa", "Raja Ampat", "Bunaken", "Kepulauan Derawan"],
+            "Kawah Wurung di Bondowoso terkenal dengan pemandangan apa?",
+            ["Padang savana berbukit hijau", "Danau air asam", "Pantai pasir hitam", "Hutan mangrove"],
+            1,
+        ),
+        Quiz(
+            "Dalam bahasa Jawa, kata 'wurung' pada nama Kawah Wurung berarti apa?",
+            ["Besar", "Panas", "Hijau", "Gagal / batal"],
             4,
         ),
         Quiz(
-            "Tongkonan adalah rumah adat dari daerah wisata mana?",
-            ["Tana Toraja", "Nias", "Wae Rebo", "Baduy"],
-            1,
-        ),
-        Quiz(
-            "Pantai Ngurbloat yang terkenal dengan pasir putih sehalus tepung "
-            "berada di kepulauan mana?",
-            ["Kepulauan Seribu", "Kepulauan Kei", "Kepulauan Togean", "Kepulauan Banda"],
+            "Bondowoso memiliki banyak peninggalan batu kuno seperti sarkofagus, "
+            "dolmen, dan menhir. Peninggalan ini berasal dari zaman apa?",
+            ["Zaman Kerajaan Majapahit", "Zaman Megalitikum", "Zaman Penjajahan Belanda", "Zaman Kerajaan Mataram"],
             2,
         ),
         Quiz(
-            "Bukit Wairinding yang padang savananya berubah warna "
-            "sesuai musim berada di pulau mana?",
-            ["Flores", "Lombok", "Sumba", "Alor"],
+            "Monumen Gerbong Maut di Bondowoso dibangun untuk mengenang "
+            "tragedi pemindahan tahanan pejuang dengan kereta pada tahun berapa?",
+            ["1928", "1945", "1947", "1965"],
             3,
+        ),
+        Quiz(
+            "Pemandian air panas alami di kawasan perkebunan kopi dataran tinggi Ijen, "
+            "Bondowoso, bernama apa?",
+            ["Blawan", "Cangar", "Guci", "Ciater"],
+            1,
+        ),
+        Quiz(
+            "Bondowoso mempromosikan diri sebagai penghasil kopi arabika "
+            "dengan julukan apa?",
+            ["Kota Seribu Kopi", "Kopi Nusantara", "Tanah Kopi Jawa", "Bondowoso Republik Kopi"],
+            4,
         ),
     ]
 
