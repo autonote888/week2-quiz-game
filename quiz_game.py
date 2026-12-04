@@ -1,5 +1,6 @@
 import json
 import os
+import random
 
 from default_quizzes import get_default_quizzes
 from quiz import Quiz
@@ -106,10 +107,14 @@ class QuizGame:
             print("Belum ada kuis. Tambahkan kuis terlebih dahulu.")
             return
 
-        correct_count = 0
-        total = len(self.quizzes)
+        # Bonus 58: acak urutan soal (salinan saja, urutan asli tidak berubah)
+        selected_quizzes = self.quizzes.copy()
+        random.shuffle(selected_quizzes)
 
-        for number, quiz in enumerate(self.quizzes, start=1):
+        correct_count = 0
+        total = len(selected_quizzes)
+
+        for number, quiz in enumerate(selected_quizzes, start=1):
             quiz.display(number)
             user_answer = self.get_number("Jawaban (1-4): ", 1, 4)
 
