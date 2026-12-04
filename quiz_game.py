@@ -111,6 +111,11 @@ class QuizGame:
         selected_quizzes = self.quizzes.copy()
         random.shuffle(selected_quizzes)
 
+        # Bonus 59: pengguna memilih jumlah soal
+        max_count = len(selected_quizzes)
+        count = self.get_number(f"Berapa soal yang ingin dimainkan? (1-{max_count}): ", 1, max_count)
+        selected_quizzes = selected_quizzes[:count]
+
         correct_count = 0
         total = len(selected_quizzes)
 
