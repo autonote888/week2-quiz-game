@@ -23,6 +23,7 @@
 12. [Git Workflow](#12-git-workflow)
 13. [Screenshots](#13-screenshots)
 14. [Author](#14-author)
+15. [Reflection](#15-reflection)
 
 ---
 
@@ -411,3 +412,7 @@ Screenshots of the development environment, program execution, and `git log --on
 
 ### Git Practice Note
 This section was added from the `git clone` folder, then pulled into the original folder with `git pull`.
+
+
+
+The hardest part for me was understanding the Git workflow, especially the staging area, branching and merging, and the difference between the cloned folder and my original folder during the pull exercise, and I was also confused at first about why my program crashed when I pressed Ctrl+C. I solved these problems by working in small steps, running the program after every change, checking git status and git log often, and reading the error messages carefully until I understood the cause. An AI assistant helped me a lot by explaining each concept step by step and giving example code, but I realize I still have much to learn so that I can understand and write code on my own without relying too much on AI.
