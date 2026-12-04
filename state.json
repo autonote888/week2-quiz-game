@@ -8,7 +8,8 @@
         "Kota Reog",
         "Kota Batik"
       ],
-      "answer": 2
+      "answer": 2,
+      "hint": "Makanan ini rasanya manis dan sedikit asam karena proses fermentasi."
     },
     {
       "question": "Fenomena api biru (blue fire) bisa dilihat di kawah yang wilayahnya berbatasan antara Bondowoso dan Banyuwangi. Kawah apakah itu?",
@@ -18,7 +19,8 @@
         "Kawah Ijen",
         "Kawah Bromo"
       ],
-      "answer": 3
+      "answer": 3,
+      "hint": "Kawah ini juga terkenal dengan para penambang belerangnya."
     },
     {
       "question": "Kawah Wurung di Bondowoso terkenal dengan pemandangan apa?",
@@ -28,7 +30,8 @@
         "Pantai pasir hitam",
         "Hutan mangrove"
       ],
-      "answer": 1
+      "answer": 1,
+      "hint": "Tempat ini cocok untuk berfoto dengan latar rumput yang luas."
     },
     {
       "question": "Dalam bahasa Jawa, kata 'wurung' pada nama Kawah Wurung berarti apa?",
@@ -38,7 +41,8 @@
         "Hijau",
         "Gagal / batal"
       ],
-      "answer": 4
+      "answer": 4,
+      "hint": "Kawah ini dianggap 'tidak jadi' menjadi kawah sungguhan."
     },
     {
       "question": "Bondowoso memiliki banyak peninggalan batu kuno seperti sarkofagus, dolmen, dan menhir. Peninggalan ini berasal dari zaman apa?",
@@ -48,7 +52,8 @@
         "Zaman Penjajahan Belanda",
         "Zaman Kerajaan Mataram"
       ],
-      "answer": 2
+      "answer": 2,
+      "hint": "Nama zamannya berasal dari kata 'mega' (besar) dan 'lithos' (batu)."
     },
     {
       "question": "Monumen Gerbong Maut di Bondowoso dibangun untuk mengenang tragedi pemindahan tahanan pejuang dengan kereta pada tahun berapa?",
@@ -58,7 +63,8 @@
         "1947",
         "1965"
       ],
-      "answer": 3
+      "answer": 3,
+      "hint": "Peristiwanya terjadi dua tahun setelah proklamasi kemerdekaan."
     },
     {
       "question": "Pemandian air panas alami di kawasan perkebunan kopi dataran tinggi Ijen, Bondowoso, bernama apa?",
@@ -68,7 +74,8 @@
         "Guci",
         "Ciater"
       ],
-      "answer": 1
+      "answer": 1,
+      "hint": "Namanya sama dengan nama perkebunan kopi di kawasan tersebut."
     },
     {
       "question": "Bondowoso mempromosikan diri sebagai penghasil kopi arabika dengan julukan apa?",
@@ -78,18 +85,29 @@
         "Tanah Kopi Jawa",
         "Bondowoso Republik Kopi"
       ],
-      "answer": 4
+      "answer": 4,
+      "hint": "Julukannya memakai kata yang biasa dipakai untuk menyebut sebuah negara."
     },
     {
-      "question": "mayoritas bahasa yang digunakanan masyarakat bondowoso adalah",
+      "question": "hapus pesan",
       "choices": [
-        "Jawa",
-        "Madura",
-        "Batak",
-        "Ngapak"
+        "a",
+        "b",
+        "c",
+        "d"
       ],
-      "answer": 2
+      "answer": 1,
+      "hint": ""
     }
   ],
-  "best_score": 89
+  "best_score": 62,
+  "history": [
+    {
+      "date": "2026-12-04 17:50:02",
+      "total": 3,
+      "correct": 2,
+      "hints": 1,
+      "score": 62
+    }
+  ]
 }
