@@ -9,6 +9,9 @@ from quiz import Quiz
 # state.json selalu berada di folder utama proyek (folder yang sama dengan file ini)
 STATE_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "state.json")
 
+# Bonus 60: pengurangan skor setiap kali memakai hint
+HINT_PENALTY = 5
+
 
 class QuizGame:
     def __init__(self):
@@ -125,6 +128,24 @@ class QuizGame:
         print("=" * 40)
 
     # ---------- Fitur ----------
+    def ask_answer(self, quiz):
+        """Bonus 60: minta jawaban; 0 = lihat hint. Mengembalikan (jawaban, pakai_hint)."""
+        used_hint = False
+
+        while True:
+            user_answer = self.get_number("Jawaban (1-4, 0 = hint): ", 0, 4)
+
+            if user_answer != 0:
+                return user_answer, used_hint
+
+            if not quiz.has_hint():
+                print("Soal ini tidak memiliki petunjuk.")
+            elif used_hint:
+                print(f"💡 Petunjuk: {quiz.hint}")
+            else:
+                used_hint = True
+                print(f"💡 Petunjuk: {quiz.hint}  (skor -{HINT_PENALTY})")
+
     def play_quiz(self):
         if len(self.quizzes) == 0:
             print("Belum ada kuis. Tambahkan kuis terlebih dahulu.")
@@ -140,11 +161,15 @@ class QuizGame:
         selected_quizzes = selected_quizzes[:count]
 
         correct_count = 0
+        hints_used = 0
         total = len(selected_quizzes)
 
         for number, quiz in enumerate(selected_quizzes, start=1):
             quiz.display(number)
-            user_answer = self.get_number("Jawaban (1-4): ", 1, 4)
+            user_answer, used_hint = self.ask_answer(quiz)
+
+            if used_hint:
+                hints_used += 1
 
             if quiz.is_correct(user_answer):
                 print("✅ Benar!")
@@ -153,14 +178,17 @@ class QuizGame:
                 correct_choice = quiz.choices[quiz.answer - 1]
                 print(f"❌ Salah. Jawaban yang benar: {quiz.answer}. {correct_choice}")
 
-        score = round(correct_count / total * 100)
+        base_score = round(correct_count / total * 100)
+        score = max(0, base_score - hints_used * HINT_PENALTY)
 
         print("\n" + "=" * 40)
         print(f" Hasil: {correct_count} dari {total} benar")
+        if hints_used > 0:
+            print(f" Hint dipakai: {hints_used} kali (-{hints_used * HINT_PENALTY})")
         print(f" Skor : {score}")
         print("=" * 40)
 
-        self.add_history(total, correct_count, score)
+        self.add_history(total, correct_count, hints_used, score)
         self.update_best_score(score)
 
     def add_quiz(self):
@@ -173,8 +201,9 @@ class QuizGame:
             choices.append(choice)
 
         answer = self.get_number("Nomor jawaban yang benar (1-4): ", 1, 4)
+        hint = input("Petunjuk/hint (boleh dikosongkan, tekan Enter): ").strip()
 
-        self.quizzes.append(Quiz(question, choices, answer))
+        self.quizzes.append(Quiz(question, choices, answer, hint))
         self.save_state()
         print(f"✅ Kuis berhasil ditambahkan dan disimpan! Total kuis sekarang: {len(self.quizzes)}")
 
@@ -185,8 +214,9 @@ class QuizGame:
 
         print("\n=== Daftar Kuis ===")
         for number, quiz in enumerate(self.quizzes, start=1):
-            print(f"{number}. {quiz.question}")
-        print(f"\nTotal: {len(self.quizzes)} kuis")
+            mark = " 💡" if quiz.has_hint() else ""
+            print(f"{number}. {quiz.question}{mark}")
+        print(f"\nTotal: {len(self.quizzes)} kuis  (💡 = punya petunjuk)")
 
     # Bonus 61: hapus kuis
     def delete_quiz(self):
@@ -217,11 +247,12 @@ class QuizGame:
         print(f"🗑️ Kuis berhasil dihapus. Sisa kuis: {len(self.quizzes)}")
 
     # Bonus 62: simpan catatan setiap permainan
-    def add_history(self, total, correct_count, score):
+    def add_history(self, total, correct_count, hints_used, score):
         record = {
             "date": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
             "total": total,
             "correct": correct_count,
+            "hints": hints_used,
             "score": score,
         }
         self.history.append(record)
@@ -244,10 +275,11 @@ class QuizGame:
             return
 
         print("\n=== Riwayat Permainan ===")
-        print(f"{'No':<4}{'Tanggal & Waktu':<22}{'Benar':<10}{'Skor':<5}")
+        print(f"{'No':<4}{'Tanggal & Waktu':<22}{'Benar':<8}{'Hint':<6}{'Skor':<5}")
         for number, record in enumerate(self.history, start=1):
             result = f"{record['correct']}/{record['total']}"
-            print(f"{number:<4}{record['date']:<22}{result:<10}{record['score']:<5}")
+            hints = record.get("hints", 0)   # catatan lama belum punya kolom hint
+            print(f"{number:<4}{record['date']:<22}{result:<8}{hints:<6}{record['score']:<5}")
 
     # ---------- Loop utama ----------
     def run(self):
