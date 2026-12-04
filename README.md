@@ -92,3 +92,7 @@ week2-quiz-game/
 | `choices` | list (4 str) | Empat pilihan jawaban |
 | `answer` | int (1-4) | Nomor pilihan yang benar |
 | `best_score` | int atau `null` | Skor terbaik (0-100); `null` jika belum pernah bermain |
+
+
+## 7. Catatan Latihan Git
+Baris ini ditambahkan dari folder hasil `git clone`, lalu diambil ke folder asli dengan `git pull`.
