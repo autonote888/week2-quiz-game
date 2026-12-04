@@ -89,6 +89,17 @@ class QuizGame:
 
             return text
 
+    def get_yes_no(self, prompt):
+        while True:
+            text = self.get_text(prompt).lower()
+
+            if text in ("y", "ya"):
+                return True
+            if text in ("n", "tidak"):
+                return False
+
+            print("Ketik y (ya) atau n (tidak).")
+
     # ---------- Menu ----------
     def show_menu(self):
         print("=" * 40)
@@ -98,7 +109,8 @@ class QuizGame:
         print("2. Add Quiz")
         print("3. Quiz List")
         print("4. Check Score")
-        print("5. Exit")
+        print("5. Delete Quiz")
+        print("6. Exit")
         print("=" * 40)
 
     # ---------- Fitur ----------
@@ -164,6 +176,34 @@ class QuizGame:
             print(f"{number}. {quiz.question}")
         print(f"\nTotal: {len(self.quizzes)} kuis")
 
+    # Bonus 61: hapus kuis
+    def delete_quiz(self):
+        if len(self.quizzes) == 0:
+            print("Belum ada kuis yang bisa dihapus.")
+            return
+
+        self.show_quiz_list()
+        number = self.get_number(
+            f"Nomor kuis yang ingin dihapus (1-{len(self.quizzes)}, 0 = batal): ",
+            0,
+            len(self.quizzes),
+        )
+
+        if number == 0:
+            print("Penghapusan dibatalkan.")
+            return
+
+        quiz = self.quizzes[number - 1]
+        print(f"Kuis yang dipilih: {quiz.question}")
+
+        if not self.get_yes_no("Yakin ingin menghapus? (y/n): "):
+            print("Penghapusan dibatalkan.")
+            return
+
+        self.quizzes.pop(number - 1)
+        self.save_state()
+        print(f"🗑️ Kuis berhasil dihapus. Sisa kuis: {len(self.quizzes)}")
+
     def update_best_score(self, score):
         if self.best_score is None or score > self.best_score:
             self.best_score = score
@@ -181,7 +221,7 @@ class QuizGame:
         try:
             while True:
                 self.show_menu()
-                choice = self.get_number("Pilih: ", 1, 5)
+                choice = self.get_number("Pilih: ", 1, 6)
 
                 if choice == 1:
                     self.play_quiz()
@@ -191,6 +231,8 @@ class QuizGame:
                     self.show_quiz_list()
                 elif choice == 4:
                     self.show_best_score()
+                elif choice == 5:
+                    self.delete_quiz()
                 else:
                     self.save_state()
                     print("Data disimpan. Terima kasih sudah bermain. Sampai jumpa!")
