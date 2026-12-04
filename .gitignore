@@ -8,3 +8,7 @@ venv/
 
 # VS Code settings
 .vscode/
+
+# Microsoft Office temporary files
+~$*
+*.tmp
