@@ -1,11 +1,61 @@
+import json
+import os
+
 from default_quizzes import get_default_quizzes
 from quiz import Quiz
+
+# state.json selalu berada di folder utama proyek (folder yang sama dengan file ini)
+STATE_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "state.json")
 
 
 class QuizGame:
     def __init__(self):
-        self.quizzes = get_default_quizzes()
+        self.quizzes = []
         self.best_score = None
+        self.load_state()
+
+    # ---------- Simpan dan muat file ----------
+    def load_state(self):
+        if not os.path.exists(STATE_FILE):
+            print("File data belum ada. Menggunakan kuis bawaan.")
+            self.quizzes = get_default_quizzes()
+            self.best_score = None
+            return
+
+        try:
+            with open(STATE_FILE, "r", encoding="utf-8") as file:
+                data = json.load(file)
+
+            quizzes = []
+            for item in data["quizzes"]:
+                quizzes.append(Quiz.from_dict(item))
+
+            best_score = data["best_score"]
+            if best_score is not None and not isinstance(best_score, int):
+                raise ValueError("best_score tidak valid")
+
+            self.quizzes = quizzes
+            self.best_score = best_score
+            print(f"Data dimuat: {len(self.quizzes)} kuis.")
+
+        except (json.JSONDecodeError, KeyError, TypeError, ValueError, OSError) as error:
+            print(f"⚠️ File data rusak atau tidak bisa dibaca ({error}).")
+            print("Kuis bawaan dipulihkan.")
+            self.quizzes = get_default_quizzes()
+            self.best_score = None
+            self.save_state()
+
+    def save_state(self):
+        data = {
+            "quizzes": [quiz.to_dict() for quiz in self.quizzes],
+            "best_score": self.best_score,
+        }
+
+        try:
+            with open(STATE_FILE, "w", encoding="utf-8") as file:
+                json.dump(data, file, ensure_ascii=False, indent=2)
+        except OSError as error:
+            print(f"⚠️ Gagal menyimpan data: {error}")
 
     # ---------- Input ----------
     def get_number(self, prompt, min_value, max_value):
@@ -91,7 +141,8 @@ class QuizGame:
         answer = self.get_number("Nomor jawaban yang benar (1-4): ", 1, 4)
 
         self.quizzes.append(Quiz(question, choices, answer))
-        print(f"✅ Kuis berhasil ditambahkan! Total kuis sekarang: {len(self.quizzes)}")
+        self.save_state()
+        print(f"✅ Kuis berhasil ditambahkan dan disimpan! Total kuis sekarang: {len(self.quizzes)}")
 
     def show_quiz_list(self):
         if len(self.quizzes) == 0:
@@ -106,6 +157,7 @@ class QuizGame:
     def update_best_score(self, score):
         if self.best_score is None or score > self.best_score:
             self.best_score = score
+            self.save_state()
             print(f"🏆 Selamat! Skor terbaik baru: {score}")
 
     def show_best_score(self):
@@ -130,7 +182,9 @@ class QuizGame:
                 elif choice == 4:
                     self.show_best_score()
                 else:
-                    print("Terima kasih sudah bermain. Sampai jumpa!")
+                    self.save_state()
+                    print("Data disimpan. Terima kasih sudah bermain. Sampai jumpa!")
                     break
         except (KeyboardInterrupt, EOFError):
-            print("\nProgram dihentikan. Sampai jumpa!")
+            self.save_state()
+            print("\nProgram dihentikan. Data disimpan. Sampai jumpa!")
