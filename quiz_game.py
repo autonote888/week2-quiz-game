@@ -1,6 +1,7 @@
 import json
 import os
 import random
+from datetime import datetime
 
 from default_quizzes import get_default_quizzes
 from quiz import Quiz
@@ -13,6 +14,7 @@ class QuizGame:
     def __init__(self):
         self.quizzes = []
         self.best_score = None
+        self.history = []
         self.load_state()
 
     # ---------- Simpan dan muat file ----------
@@ -21,6 +23,7 @@ class QuizGame:
             print("File data belum ada. Menggunakan kuis bawaan.")
             self.quizzes = get_default_quizzes()
             self.best_score = None
+            self.history = []
             return
 
         try:
@@ -35,8 +38,14 @@ class QuizGame:
             if best_score is not None and not isinstance(best_score, int):
                 raise ValueError("best_score tidak valid")
 
+            # Bonus 62: history boleh tidak ada (file lama), maka pakai list kosong
+            history = data.get("history", [])
+            if not isinstance(history, list):
+                raise ValueError("history tidak valid")
+
             self.quizzes = quizzes
             self.best_score = best_score
+            self.history = history
             print(f"Data dimuat: {len(self.quizzes)} kuis.")
 
         except (json.JSONDecodeError, KeyError, TypeError, ValueError, OSError) as error:
@@ -44,12 +53,14 @@ class QuizGame:
             print("Kuis bawaan dipulihkan.")
             self.quizzes = get_default_quizzes()
             self.best_score = None
+            self.history = []
             self.save_state()
 
     def save_state(self):
         data = {
             "quizzes": [quiz.to_dict() for quiz in self.quizzes],
             "best_score": self.best_score,
+            "history": self.history,
         }
 
         try:
@@ -149,6 +160,7 @@ class QuizGame:
         print(f" Skor : {score}")
         print("=" * 40)
 
+        self.add_history(total, correct_count, score)
         self.update_best_score(score)
 
     def add_quiz(self):
@@ -204,6 +216,17 @@ class QuizGame:
         self.save_state()
         print(f"🗑️ Kuis berhasil dihapus. Sisa kuis: {len(self.quizzes)}")
 
+    # Bonus 62: simpan catatan setiap permainan
+    def add_history(self, total, correct_count, score):
+        record = {
+            "date": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
+            "total": total,
+            "correct": correct_count,
+            "score": score,
+        }
+        self.history.append(record)
+        self.save_state()
+
     def update_best_score(self, score):
         if self.best_score is None or score > self.best_score:
             self.best_score = score
@@ -213,8 +236,18 @@ class QuizGame:
     def show_best_score(self):
         if self.best_score is None:
             print("Belum ada skor. Mainkan kuis terlebih dahulu.")
-        else:
-            print(f"🏆 Skor terbaik Anda: {self.best_score}")
+            return
+
+        print(f"🏆 Skor terbaik Anda: {self.best_score}")
+
+        if len(self.history) == 0:
+            return
+
+        print("\n=== Riwayat Permainan ===")
+        print(f"{'No':<4}{'Tanggal & Waktu':<22}{'Benar':<10}{'Skor':<5}")
+        for number, record in enumerate(self.history, start=1):
+            result = f"{record['correct']}/{record['total']}"
+            print(f"{number:<4}{record['date']:<22}{result:<10}{record['score']:<5}")
 
     # ---------- Loop utama ----------
     def run(self):
