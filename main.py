@@ -92,6 +92,17 @@ def add_quiz(quizzes):
     print(f"✅ Kuis berhasil ditambahkan! Total kuis sekarang: {len(quizzes)}")
 
 
+def show_quiz_list(quizzes):
+    if len(quizzes) == 0:
+        print("Belum ada kuis yang tersimpan.")
+        return
+
+    print("\n=== Daftar Kuis ===")
+    for number, quiz in enumerate(quizzes, start=1):
+        print(f"{number}. {quiz.question}")
+    print(f"\nTotal: {len(quizzes)} kuis")
+
+
 def main():
     quizzes = get_default_quizzes()
 
@@ -105,7 +116,7 @@ def main():
             elif choice == 2:
                 add_quiz(quizzes)
             elif choice == 3:
-                print("Fitur Quiz List belum tersedia.")
+                show_quiz_list(quizzes)
             elif choice == 4:
                 print("Fitur Check Score belum tersedia.")
             else:
