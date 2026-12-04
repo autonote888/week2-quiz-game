@@ -103,8 +103,27 @@ def show_quiz_list(quizzes):
     print(f"\nTotal: {len(quizzes)} kuis")
 
 
+def update_best_score(score, best_score):
+    if score is None:
+        return best_score
+
+    if best_score is None or score > best_score:
+        print(f"🏆 Selamat! Skor terbaik baru: {score}")
+        return score
+
+    return best_score
+
+
+def show_best_score(best_score):
+    if best_score is None:
+        print("Belum ada skor. Mainkan kuis terlebih dahulu.")
+    else:
+        print(f"🏆 Skor terbaik Anda: {best_score}")
+
+
 def main():
     quizzes = get_default_quizzes()
+    best_score = None
 
     try:
         while True:
@@ -112,13 +131,14 @@ def main():
             choice = get_number("Pilih: ", 1, 5)
 
             if choice == 1:
-                play_quiz(quizzes)
+                score = play_quiz(quizzes)
+                best_score = update_best_score(score, best_score)
             elif choice == 2:
                 add_quiz(quizzes)
             elif choice == 3:
                 show_quiz_list(quizzes)
             elif choice == 4:
-                print("Fitur Check Score belum tersedia.")
+                show_best_score(best_score)
             else:
                 print("Terima kasih sudah bermain. Sampai jumpa!")
                 break
